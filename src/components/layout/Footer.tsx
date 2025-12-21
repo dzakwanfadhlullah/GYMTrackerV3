@@ -46,7 +46,7 @@ export default function Footer() {
 
                     {/* Brand & Diagnostics Panel */}
                     <div className="lg:col-span-5 space-y-6">
-                        <div className="p-6 bg-zinc-900/50 border border-white/10 rounded-2xl relative group overflow-hidden">
+                        <div className="p-4 sm:p-6 bg-zinc-900/50 border border-white/10 rounded-2xl relative group overflow-hidden">
                             {/* Decorative Corners */}
                             <div className="absolute top-0 left-0 size-2 border-t-2 border-l-2 border-primary/40" />
                             <div className="absolute bottom-0 right-0 size-2 border-b-2 border-r-2 border-primary/40" />
@@ -61,7 +61,7 @@ export default function Footer() {
                             </p>
 
                             {/* System Status Display */}
-                            <div className="grid grid-cols-3 gap-4 border-t border-white/5 pt-6">
+                            <div className="grid grid-cols-2 xs:grid-cols-3 gap-4 border-t border-white/5 pt-6">
                                 <div>
                                     <div className="text-[8px] font-bold text-zinc-600 uppercase tracking-[0.2em] mb-1">Status</div>
                                     <div className="flex items-center gap-1.5">
@@ -73,7 +73,7 @@ export default function Footer() {
                                     <div className="text-[8px] font-bold text-zinc-600 uppercase tracking-[0.2em] mb-1">Load</div>
                                     <span className="text-[10px] font-bold text-white tracking-widest">{systemLoad}%</span>
                                 </div>
-                                <div>
+                                <div className="hidden xs:block">
                                     <div className="text-[8px] font-bold text-zinc-600 uppercase tracking-[0.2em] mb-1">Uptime</div>
                                     <span className="text-[10px] font-bold text-white tracking-widest">99.98%</span>
                                 </div>
@@ -132,9 +132,9 @@ export default function Footer() {
                 </div>
 
                 {/* Bottom Protocol */}
-                <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p className="text-[9px] font-bold text-zinc-600 tracking-widest uppercase whitespace-nowrap">
-                        [© {currentYear} LiftNode Labs] // [Built for the 1%] // [No AI bias detected]
+                <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+                    <p className="text-[9px] font-bold text-zinc-600 tracking-widest uppercase text-center md:text-left leading-relaxed">
+                        [© {currentYear} LiftNode Labs] <span className="hidden sm:inline">//</span> <br className="sm:hidden" /> [Built for the 1%] <span className="hidden sm:inline">//</span> <br className="sm:hidden" /> [No AI bias detected]
                     </p>
                     <div className="h-[1px] flex-1 bg-gradient-to-r from-white/5 to-transparent mx-8 hidden md:block" />
                     <div className="flex gap-6">

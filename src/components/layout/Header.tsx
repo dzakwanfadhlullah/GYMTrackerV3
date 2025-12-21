@@ -49,10 +49,10 @@ export default function Header() {
         <nav className="fixed top-0 sm:top-6 left-0 right-0 z-50 px-0 sm:px-4 flex justify-center pointer-events-none transition-all duration-500">
             <div
                 className={`
-                    w-full flex items-center justify-between px-6 transition-all duration-500 pointer-events-auto relative
+                    flex items-center justify-between px-4 sm:px-6 transition-all duration-500 pointer-events-auto relative
                     ${isScrolled
-                        ? 'max-w-[540px] h-14 bg-background/80 backdrop-blur-2xl border-white/10 rounded-none sm:rounded-full mt-0 sm:mt-2 shadow-2xl'
-                        : 'max-w-[620px] h-16 bg-background/40 backdrop-blur-md border border-white/5 rounded-none sm:rounded-full mt-0 sm:shadow-lg'
+                        ? 'max-w-[540px] w-[95%] sm:w-full h-14 bg-background/80 backdrop-blur-2xl border-white/10 rounded-none sm:rounded-full mt-0 sm:mt-2 shadow-2xl'
+                        : 'max-w-[620px] w-[95%] sm:w-full h-16 bg-background/40 backdrop-blur-md border border-white/5 rounded-none sm:rounded-full mt-0 sm:shadow-lg'
                     }
                     ${!isScrolled && 'sm:border-white/10'}
                 `}
@@ -72,10 +72,10 @@ export default function Header() {
                     </div>
 
                     <div className="flex flex-col">
-                        <span className="font-black tracking-tighter text-lg text-white leading-none">
+                        <span className="font-black tracking-tighter text-base sm:text-lg text-white leading-none">
                             LIFTNODE
                         </span>
-                        <span className="text-[8px] font-bold text-primary tracking-[0.2em] mt-0.5 opacity-80 uppercase">
+                        <span className="hidden sm:block text-[8px] font-bold text-primary tracking-[0.2em] mt-0.5 opacity-80 uppercase">
                             v3.0 - STABLE
                         </span>
                     </div>
