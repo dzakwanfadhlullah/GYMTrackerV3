@@ -38,10 +38,10 @@ function CountUp({ end, duration = 2000, suffix = "", label }: CountUpProps) {
 
     return (
         <div ref={ref} className="text-center">
-            <div className="text-4xl sm:text-5xl font-bold text-white mb-2 font-mono">
+            <div className="text-4xl sm:text-5xl font-bold text-white mb-2">
                 {count.toLocaleString()}{suffix}
             </div>
-            <div className="text-zinc-500 text-sm font-semibold uppercase tracking-widest">
+            <div className="text-zinc-500 text-sm font-semibold uppercase tracking-wider">
                 {label}
             </div>
         </div>
@@ -61,12 +61,12 @@ export default function Stats() {
     ];
 
     return (
-        <section className="py-24 px-6 border-y border-white/5 bg-zinc-900/30 backdrop-blur-sm relative overflow-hidden">
+        <section className="py-20 px-6 border-y border-white/5 bg-zinc-900/30 backdrop-blur-sm relative overflow-hidden">
             {/* Background Accent */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[300px] bg-primary/5 blur-[120px] rounded-full -z-10" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[200px] bg-primary/5 blur-[100px] rounded-full -z-10" />
 
-            <div className="max-w-7xl mx-auto">
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+            <div className="max-w-5xl mx-auto">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
                     {stats.map((stat, i) => (
                         <ScrollAnimation key={i} type="slide-up" delay={i * 100}>
                             <CountUp

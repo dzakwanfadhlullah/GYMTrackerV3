@@ -37,58 +37,43 @@ export default function InteractivePlateMath() {
     };
 
     return (
-        <div className="h-full bg-card rounded-3xl p-6 border border-white/5 flex flex-col relative overflow-hidden group hover:border-white/10 transition-colors">
-            <div className="flex justify-end items-start mb-4">
-                <div className="text-[10px] font-mono text-zinc-600 bg-white/5 px-2 py-0.5 rounded uppercase tracking-wider">Precision Metric</div>
-            </div>
 
-            <div className="flex-1 flex flex-col items-center justify-center">
-                <div className="flex items-center gap-1 mb-8 h-32 relative">
+        <div className="w-full h-full flex flex-col pt-2">
+            <div className="flex-1 flex flex-col items-center justify-center overflow-hidden">
+                <div className="flex items-center gap-1 mb-2 h-20 relative scale-90 origin-center">
                     {/* Bar end */}
-                    <div className="w-4 h-24 bg-zinc-600 rounded-l-sm" />
-                    <div className="w-12 h-24 bg-zinc-400 rounded-sm" />
+                    <div className="w-3 h-16 bg-zinc-600 rounded-l-sm" />
+                    <div className="w-8 h-16 bg-zinc-400 rounded-sm" />
 
                     {/* Loaded plates */}
                     <div className="flex items-center gap-0.5 transition-all duration-300">
-                        {plates.length === 0 && <div className="w-2 h-24 bg-transparent" />}
+                        {plates.length === 0 && <div className="w-2 h-16 bg-transparent" />}
                         {plates.map((plate, idx) => (
                             <div
                                 key={`${plate.type}-${idx}`}
-                                className={`${plate.width} ${plate.height} ${plate.color} rounded-sm shadow-lg relative group-plate animate-in slide-in-from-left-2 fade-in duration-300`}
+                                className={`${plate.width} ${plate.height === 'h-32' ? 'h-24' : plate.height === 'h-24' ? 'h-20' : 'h-12'} ${plate.color} rounded-sm shadow-lg relative group-plate`}
                             >
-                                {plate.type >= 10 && (
-                                    <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-bold text-black/50 whitespace-nowrap">
-                                        {plate.type}kg
-                                    </span>
-                                )}
                             </div>
                         ))}
                     </div>
-                    {/* Collar */}
-                    <div className="w-2 h-24 bg-zinc-400 rounded-r-sm ml-1" />
                 </div>
 
-                <div className="text-center w-full">
-                    <span className="text-zinc-500 text-xs uppercase tracking-widest">
-                        Total Weight
-                    </span>
-                    <div className="flex items-center justify-center gap-4 mt-1">
+                <div className="text-center w-full z-10 relative">
+                    <div className="flex items-center justify-center gap-3 mt-1">
                         <button
                             onClick={() => handleChange(-2.5)}
                             className="p-1 hover:bg-zinc-800 rounded-full text-zinc-500 hover:text-white transition active:scale-95"
-                            aria-label="Decrease weight"
                         >
-                            <Icon icon="solar:minus-circle-bold" className="size-6" />
+                            <Icon icon="solar:minus-circle-bold" className="size-5" />
                         </button>
-                        <div className="text-2xl font-bold font-mono text-primary w-24 tabular-nums">
+                        <div className="text-xl font-bold font-mono text-primary w-20 tabular-nums">
                             {weight} <span className="text-sm text-zinc-500">kg</span>
                         </div>
                         <button
                             onClick={() => handleChange(2.5)}
                             className="p-1 hover:bg-zinc-800 rounded-full text-zinc-500 hover:text-white transition active:scale-95"
-                            aria-label="Increase weight"
                         >
-                            <Icon icon="solar:add-circle-bold" className="size-6" />
+                            <Icon icon="solar:add-circle-bold" className="size-5" />
                         </button>
                     </div>
                 </div>

@@ -27,10 +27,8 @@ export default function RestTimerCard() {
     const progress = (timeLeft / TOTAL_TIME) * 283;
 
     return (
-        <div className="h-full bg-card rounded-3xl p-6 border border-white/5 flex flex-col items-center justify-center relative overflow-hidden hover:border-white/10 transition-colors">
-
-
-            <div className="relative size-32 mt-6 flex items-center justify-center">
+        <div className="w-full h-full flex flex-col items-center justify-center">
+            <div className="relative size-24 flex items-center justify-center">
                 <svg viewBox="0 0 100 100" className="size-full -rotate-90">
                     <circle
                         r="45"
@@ -54,7 +52,7 @@ export default function RestTimerCard() {
                     />
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-3xl font-mono font-bold tracking-tighter text-white">
+                    <span className="text-2xl font-mono font-bold tracking-tighter text-white">
                         {formatTime(timeLeft)}
                     </span>
                 </div>
@@ -63,13 +61,13 @@ export default function RestTimerCard() {
             <div className="mt-4 flex gap-2">
                 <button
                     onClick={() => setTimeLeft(prev => prev + 15)}
-                    className="px-3 py-1 bg-zinc-800 rounded-full text-xs text-zinc-300 hover:bg-zinc-700 transition active:scale-95"
+                    className="px-3 py-1 bg-zinc-800 rounded-full text-[10px] text-zinc-300 hover:bg-zinc-700 transition active:scale-95"
                 >
                     +15s
                 </button>
                 <button
                     onClick={() => setTimeLeft(prev => Math.max(0, prev - 15))}
-                    className="px-3 py-1 bg-zinc-800 rounded-full text-xs text-zinc-300 hover:bg-zinc-700 transition active:scale-95"
+                    className="px-3 py-1 bg-zinc-800 rounded-full text-[10px] text-zinc-300 hover:bg-zinc-700 transition active:scale-95"
                 >
                     -15s
                 </button>

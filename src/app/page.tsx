@@ -1,6 +1,7 @@
 import Header from '@/components/layout/Header';
 import Hero from '@/components/sections/Hero';
 import Features from '@/components/sections/Features';
+import SystemInsights from '@/components/sections/SystemInsights';
 import Stats from '@/components/sections/Stats';
 import Reviews from '@/components/sections/Reviews';
 import Pricing from '@/components/sections/Pricing';
@@ -23,6 +24,7 @@ export default function Home() {
       {/* Content Sections */}
       <Hero />
       <Features />
+      <SystemInsights />
       <Stats />
       <Reviews />
       <Pricing />

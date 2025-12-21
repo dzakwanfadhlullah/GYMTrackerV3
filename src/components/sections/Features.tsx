@@ -8,118 +8,117 @@ import ConsistencyGrid from '@/components/interactive/ConsistencyGrid';
 
 /**
  * Features Component
- * Grid displaying app features and interactive demos.
+ * A clean Bento Grid arrangement of interactive modules and product features.
  */
 export default function Features() {
     return (
-        <section id="features" className="py-20 px-4 sm:px-6 max-w-5xl mx-auto">
-            <div className="mb-12">
+        <section id="features" className="py-24 px-4 sm:px-6 max-w-6xl mx-auto overflow-hidden">
+            <div className="mb-16 text-center">
                 <ScrollAnimation type="slide-up">
-                    <h2 className="text-3xl font-bold font-heading mb-4 text-white">
+                    <h2 className="text-3xl sm:text-5xl font-bold mb-4 text-white">
                         Beyond Just a Tracker
                     </h2>
-                    <p className="text-zinc-400 max-w-xl">
-                        LiftNode isn&apos;t just a logging app. It&apos;s a digital ecosystem designed with a Dark Void interface and Neon Lime accents—providing total focus on your training, even in the busiest gym environments.
+                    <p className="text-zinc-400 max-w-xl mx-auto">
+                        LiftNode isn't just a logging app. It's a digital ecosystem designed for total focus on your training.
                     </p>
                 </ScrollAnimation>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[minmax(180px,auto)]">
-                {/* Feature 1: Frictionless Logging */}
-                <ScrollAnimation type="slide-right" className="md:col-span-2 md:row-span-2">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[280px]">
+                {/* Feature 1: Pro Logging (Large) */}
+                <ScrollAnimation type="slide-up" className="md:col-span-8 md:row-span-2">
                     <TiltCard className="h-full">
-                        <div className="h-full bg-card rounded-3xl p-6 border border-white/5 relative overflow-hidden group hover:border-white/10 transition-colors">
-                            <div className="absolute top-0 right-0 p-6 opacity-50 group-hover:opacity-100 transition-opacity">
-                                <Icon icon="solar:pen-new-square-bold" className="size-8 text-primary" />
-                            </div>
-                            <h3 className="text-xl font-bold mb-2 text-white">Pro-Level Workout Logging</h3>
-                            <p className="text-zinc-400 text-sm mb-8 max-w-xs">
-                                Log every set, rep, and weight with ultra-efficient navigation. Spend less time staring at your screen, more time lifting.
-                            </p>
+                        <div className="h-full bg-card rounded-3xl p-8 border border-white/5 relative overflow-hidden group hover:border-white/10 transition-all duration-300">
+                            {/* Subtle Glow */}
+                            <div className="absolute -top-20 -right-20 size-48 bg-primary/5 blur-[60px] group-hover:bg-primary/10 transition-colors" />
 
-                            {/* Interactive Preview Mock */}
-                            <div className="relative mt-auto">
-                                <div className="bg-background rounded-xl p-4 border border-zinc-800 shadow-xl max-w-sm mx-auto transform group-hover:-translate-y-2 transition-transform duration-500">
-                                    <div className="flex items-center justify-between mb-4">
-                                        <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">
-                                            Set 2
-                                        </span>
-                                        <span className="text-xs text-primary bg-primary/10 px-2 py-0.5 rounded">
-                                            Active
-                                        </span>
+                            <div className="relative z-10 flex flex-col h-full">
+                                <div className="flex justify-between items-start mb-6">
+                                    <div className="p-3 bg-primary/10 rounded-xl text-primary">
+                                        <Icon icon="solar:pen-new-square-bold" className="size-6" />
                                     </div>
-                                    <div className="flex gap-3">
-                                        <div className="flex-1 bg-input rounded-lg p-3 border border-transparent opacity-50">
-                                            <div className="text-[10px] text-zinc-500 uppercase mb-1">Previous</div>
-                                            <div className="text-lg font-mono text-zinc-400">100kg</div>
+                                </div>
+
+                                <h3 className="text-2xl font-bold mb-3 text-white">Pro-Level Workout Logging</h3>
+                                <p className="text-zinc-400 text-sm mb-8 max-w-sm">
+                                    Log every set, rep, and weight with ultra-efficient navigation. Spend less time on your screen, more time lifting.
+                                </p>
+
+                                <div className="relative mt-auto w-full max-w-md">
+                                    <div className="bg-background rounded-xl p-5 border border-zinc-800 shadow-xl transform group-hover:-translate-y-2 transition-transform duration-500">
+                                        <div className="flex items-center justify-between mb-4">
+                                            <span className="text-xs font-bold text-zinc-500">Set 2</span>
+                                            <span className="text-xs text-primary bg-primary/10 px-2 py-0.5 rounded">Active</span>
                                         </div>
-                                        <div className="flex-1 bg-input rounded-lg p-3 border border-transparent">
-                                            <div className="text-[10px] text-zinc-500 uppercase mb-1">Weight</div>
-                                            <div className="text-lg font-mono text-white">100</div>
-                                        </div>
-                                        <div className="flex-1 bg-input rounded-lg p-3 border border-primary shadow-[0_0_10px_rgba(182,240,156,0.15)] relative">
-                                            <div className="text-[10px] text-zinc-500 uppercase mb-1">Reps</div>
-                                            <div className="text-lg font-mono text-white flex items-center">
-                                                12
-                                                <div className="w-0.5 h-5 bg-primary ml-1 animate-pulse" />
+                                        <div className="grid grid-cols-3 gap-3">
+                                            <div className="space-y-1">
+                                                <div className="text-[10px] text-zinc-500">Previous</div>
+                                                <div className="text-lg font-bold text-zinc-400">100kg</div>
+                                            </div>
+                                            <div className="space-y-1">
+                                                <div className="text-[10px] text-zinc-500">Weight</div>
+                                                <div className="text-lg font-bold text-white">100</div>
+                                            </div>
+                                            <div className="space-y-1">
+                                                <div className="text-[10px] text-zinc-500">Reps</div>
+                                                <div className="text-lg font-bold text-white flex items-center gap-1">
+                                                    12 <div className="w-0.5 h-4 bg-primary animate-pulse" />
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="mt-4 pt-3 border-t border-zinc-800 flex justify-between text-xs text-zinc-600">
-                                        <span>1</span>
-                                        <span>2</span>
-                                        <span>3</span>
-                                        <span>4</span>
-                                        <span className="text-primary font-bold">Next</span>
-                                    </div>
                                 </div>
                             </div>
                         </div>
                     </TiltCard>
                 </ScrollAnimation>
 
-                {/* Feature 2: Architect Your Routine */}
-                <ScrollAnimation type="slide-left" delay={100}>
+                {/* Feature 2: Rest Timer */}
+                <ScrollAnimation type="slide-up" delay={100} className="md:col-span-4 md:row-span-1">
                     <TiltCard className="h-full">
                         <div className="h-full bg-card rounded-3xl p-6 border border-white/5 relative overflow-hidden group hover:border-white/10 transition-colors">
-                            <h3 className="text-xl font-bold mb-2 text-white">Architect Your Routine</h3>
-                            <p className="text-zinc-400 text-sm mb-6">
-                                Build custom programs or choose from industry standards like PPL and Bro Splits.
-                            </p>
-                            <div className="opacity-40 group-hover:opacity-100 transition-opacity">
-                                <RestTimerCard />
+                            <div className="flex flex-col h-full">
+                                <h3 className="text-lg font-bold mb-2 text-white">Smart Rest Timer</h3>
+                                <p className="text-zinc-500 text-sm mb-4">Auto-starts between sets.</p>
+                                <div className="mt-auto w-full h-auto">
+                                    <RestTimerCard />
+                                </div>
                             </div>
                         </div>
                     </TiltCard>
                 </ScrollAnimation>
 
-                {/* Feature 3: Physical Intelligence */}
-                <ScrollAnimation type="slide-left" delay={200}>
+                {/* Feature 3: Plate Calculator */}
+                <ScrollAnimation type="slide-up" delay={200} className="md:col-span-4 md:row-span-1">
                     <TiltCard className="h-full">
                         <div className="h-full bg-card rounded-3xl p-6 border border-white/5 relative overflow-hidden group hover:border-white/10 transition-colors">
-                            <h3 className="text-xl font-bold mb-2 text-white">Physical Intelligence</h3>
-                            <p className="text-zinc-400 text-sm mb-6">
-                                Monitor every metric of your transformation with clean visualizations.
-                            </p>
-                            <div className="scale-90 origin-top">
-                                <InteractivePlateMath />
+                            <div className="flex flex-col h-full">
+                                <h3 className="text-lg font-bold mb-2 text-white">Plate Calculator</h3>
+                                <p className="text-zinc-500 text-sm mb-4">Visual bar loading guide.</p>
+                                <div className="mt-auto w-full h-auto">
+                                    <InteractivePlateMath />
+                                </div>
                             </div>
                         </div>
                     </TiltCard>
                 </ScrollAnimation>
 
-                {/* Feature 4: Seamless Sync */}
-                <ScrollAnimation type="blur" delay={300} className="md:col-span-3">
-                    <TiltCard>
-                        <div className="bg-card rounded-3xl p-6 border border-white/5 relative overflow-hidden group hover:border-white/10 transition-colors">
-                            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                {/* Feature 4: Cloud Sync */}
+                <ScrollAnimation type="slide-up" delay={300} className="md:col-span-12 md:row-span-1">
+                    <TiltCard className="h-full">
+                        <div className="h-full bg-card rounded-3xl p-8 border border-white/5 relative overflow-hidden group hover:border-white/10 transition-all duration-300">
+                            <div className="flex flex-col md:flex-row justify-between items-center gap-8 h-full">
                                 <div className="max-w-md">
-                                    <h3 className="text-xl font-bold mb-2 text-white">Seamless Sync</h3>
+                                    <div className="flex items-center gap-2 mb-3">
+                                        <Icon icon="solar:globus-bold" className="text-primary size-5" />
+                                        <span className="text-sm font-semibold text-zinc-400">Seamless Sync</span>
+                                    </div>
+                                    <h3 className="text-2xl font-bold mb-3 text-white">Cloud Backup</h3>
                                     <p className="text-zinc-400 text-sm">
-                                        Powered by Supabase, your data is always synced and accessible. Your history is your asset.
+                                        Powered by Supabase. Your data is always synced and accessible across all your devices.
                                     </p>
                                 </div>
-                                <div className="flex-1 w-full">
+                                <div className="flex-1 w-full group-hover:scale-105 transition-transform duration-500">
                                     <ConsistencyGrid />
                                 </div>
                             </div>

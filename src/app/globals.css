@@ -64,6 +64,9 @@
   --animate-pulse-slow: pulse-glow 8s ease-in-out infinite;
   --animate-glow-pulse: glow-pulse 2s ease-in-out infinite;
   --animate-float: float 20s ease-in-out infinite;
+  --animate-spin-slow: rotate 12s linear infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-width-fill: width-fill 2s ease-out forwards;
 }
 
 /* Animation Keyframes */
@@ -156,6 +159,28 @@
   }
 }
 
+@keyframes width-fill {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: var(--final-width, 100%);
+  }
+}
+
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
 /* Custom Animation Classes */
 .animate-scroll {
   animation: scroll 30s linear infinite;
@@ -167,6 +192,18 @@
 
 .animate-glow-pulse {
   animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: rotate 12s linear infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+.animate-width-fill {
+  animation: width-fill 2s ease-out forwards;
 }
 
 /* Pause animation on hover */
