@@ -4,25 +4,29 @@ import React, { useState, useEffect } from 'react';
 import Icon from '@/components/ui/Icon';
 
 /**
- * Header Component
- * Contains navigation, scroll spy logic, and mobile menu.
+ * Header Component: The "Smart Bar"
+ * A reactive navigation bar that adapts to scroll state and includes high-tech micro-badges.
  */
 export default function Header() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [activeSection, setActiveSection] = useState('hero');
+    const [isScrolled, setIsScrolled] = useState(false);
 
     const sections = ['hero', 'features', 'pricing'];
 
     useEffect(() => {
         const handleScroll = () => {
+            // Scroll spy logic
             const scrollPosition = window.scrollY + 200;
-
             for (const section of sections) {
                 const element = document.getElementById(section);
                 if (element && element.offsetTop <= scrollPosition) {
                     setActiveSection(section);
                 }
             }
+
+            // Compression logic
+            setIsScrolled(window.scrollY > 50);
         };
 
         window.addEventListener('scroll', handleScroll);
@@ -42,62 +46,101 @@ export default function Header() {
     };
 
     return (
-        <nav className="fixed top-6 left-0 right-0 z-50 px-4 flex justify-center pointer-events-none">
-            <div className="w-full max-w-[600px] h-16 bg-background/70 backdrop-blur-xl border border-white/10 rounded-full flex items-center justify-between px-6 shadow-2xl shadow-black/50 pointer-events-auto relative">
-                {/* Logo / Home */}
+        <nav className="fixed top-0 sm:top-6 left-0 right-0 z-50 px-0 sm:px-4 flex justify-center pointer-events-none transition-all duration-500">
+            <div
+                className={`
+                    w-full flex items-center justify-between px-6 transition-all duration-500 pointer-events-auto relative
+                    ${isScrolled
+                        ? 'max-w-[540px] h-14 bg-background/80 backdrop-blur-2xl border-white/10 rounded-none sm:rounded-full mt-0 sm:mt-2 shadow-2xl'
+                        : 'max-w-[620px] h-16 bg-background/40 backdrop-blur-md border border-white/5 rounded-none sm:rounded-full mt-0 sm:shadow-lg'
+                    }
+                    ${!isScrolled && 'sm:border-white/10'}
+                `}
+            >
+                {/* Logo Area */}
                 <div
-                    className="font-bold tracking-tight text-lg z-50 cursor-pointer text-white"
+                    className="flex items-center gap-3 z-50 cursor-pointer group"
                     onClick={() => scrollTo('hero')}
                 >
-                    GymTracker
+                    <div className="relative">
+                        <img
+                            src="/logo.png"
+                            alt="LiftNode Logo"
+                            className="w-8 h-8 object-contain group-hover:scale-110 transition-transform duration-300"
+                        />
+                        <div className="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full animate-pulse shadow-[0_0_8px_#B6F09C]" />
+                    </div>
+
+                    <div className="flex flex-col">
+                        <span className="font-black tracking-tighter text-lg text-white leading-none">
+                            LIFTNODE
+                        </span>
+                        <span className="text-[8px] font-bold text-primary tracking-[0.2em] mt-0.5 opacity-80 uppercase">
+                            v3.0 - STABLE
+                        </span>
+                    </div>
                 </div>
 
-                {/* Desktop Nav */}
-                <div className="hidden sm:flex items-center gap-6">
+                {/* Desktop Navigation */}
+                <div className="hidden md:flex items-center bg-white/5 rounded-full px-4 py-1.5 border border-white/5 gap-6">
                     {sections.map((section) => (
                         <span
                             key={section}
                             onClick={() => scrollTo(section)}
-                            className={`text-sm cursor-pointer transition-colors capitalize ${activeSection === section ? 'text-white font-medium' : 'text-zinc-400 hover:text-white'}`}
+                            className={`
+                                text-[10px] uppercase tracking-[0.15em] font-bold cursor-pointer transition-all
+                                ${activeSection === section
+                                    ? 'text-primary'
+                                    : 'text-zinc-500 hover:text-zinc-300'
+                                }
+                            `}
                         >
-                            {section === 'hero' ? 'Philosophy' : section}
+                            {section === 'hero' ? 'Core' : section}
                         </span>
                     ))}
                 </div>
 
-                {/* Mobile Menu Toggle */}
-                <div className="flex sm:hidden items-center">
+                {/* Right Actions */}
+                <div className="flex items-center gap-4">
+                    <button className="hidden sm:flex items-center gap-2 bg-white text-black font-black text-[10px] uppercase tracking-widest px-4 py-2 rounded-lg hover:bg-primary transition-all active:scale-95">
+                        <Icon icon="mdi:apple" className="size-4" />
+                        <span>Get App</span>
+                    </button>
+
+                    {/* Mobile Menu Toggle */}
                     <button
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        className="text-white focus:outline-none p-2"
+                        className="md:hidden text-white/50 hover:text-white transition-colors p-2"
                         aria-label="Toggle menu"
                     >
-                        <Icon icon="solar:hamburger-menu" className="size-6" />
+                        <Icon icon={mobileMenuOpen ? "solar:close-circle-bold" : "solar:hamburger-menu"} className="size-6" />
                     </button>
                 </div>
 
-                {/* Desktop Action Button */}
-                <button className="hidden sm:block bg-primary text-black font-bold text-sm px-5 py-2.5 rounded-full hover:bg-primary/90 transition-colors shadow-[0_0_15px_-5px_#B6F09C]">
-                    Get App
-                </button>
-
                 {/* Mobile Menu Dropdown */}
                 {mobileMenuOpen && (
-                    <div className="absolute top-20 left-0 right-0 bg-card border border-border p-4 rounded-2xl flex flex-col gap-4 shadow-2xl sm:hidden animate-in fade-in slide-in-from-top-4 duration-200">
-                        {['Philosophy', 'Features', 'Pricing'].map((item, idx) => {
+                    <div className="absolute top-[calc(100%+8px)] left-4 right-4 bg-zinc-900/95 backdrop-blur-3xl border border-white/10 p-4 rounded-3xl flex flex-col gap-2 shadow-2xl md:hidden animate-in fade-in zoom-in-95 duration-300">
+                        {['CORE', 'FEATURES', 'PRICING'].map((item, idx) => {
                             const sectionId = idx === 0 ? 'hero' : item.toLowerCase();
+                            const isActive = activeSection === sectionId;
                             return (
-                                <span
+                                <button
                                     key={item}
                                     onClick={() => scrollTo(sectionId)}
-                                    className={`text-sm cursor-pointer transition-colors p-3 hover:bg-white/5 rounded-lg ${activeSection === sectionId ? 'text-primary font-bold' : 'text-zinc-400'}`}
+                                    className={`
+                                        flex items-center justify-between text-[11px] font-black tracking-widest p-4 rounded-2xl transition-all
+                                        ${isActive ? 'bg-primary text-black' : 'text-zinc-400 hover:bg-white/5 hover:text-white'}
+                                    `}
                                 >
-                                    {item}
-                                </span>
+                                    <span>{item}</span>
+                                    {isActive && <Icon icon="solar:check-circle-bold" className="size-4" />}
+                                </button>
                             );
                         })}
-                        <button className="bg-primary text-black font-bold text-sm px-5 py-3 rounded-xl hover:bg-primary/90 transition-colors w-full mt-2">
-                            Get App
+                        <div className="mt-2 h-px bg-white/5 w-full" />
+                        <button className="flex items-center justify-center gap-3 bg-white text-black font-black text-[11px] tracking-widest p-4 rounded-2xl mt-2">
+                            <Icon icon="mdi:apple" className="size-5" />
+                            <span>DOWNLOAD ON APP STORE</span>
                         </button>
                     </div>
                 )}
@@ -105,3 +148,4 @@ export default function Header() {
         </nav>
     );
 }
+

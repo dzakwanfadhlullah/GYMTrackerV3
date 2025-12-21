@@ -28,7 +28,7 @@ export default function RestTimerCard() {
 
     return (
         <div className="h-full bg-card rounded-3xl p-6 border border-white/5 flex flex-col items-center justify-center relative overflow-hidden hover:border-white/10 transition-colors">
-            <h3 className="absolute top-6 left-6 text-lg font-bold text-white">Rest Timer</h3>
+
 
             <div className="relative size-32 mt-6 flex items-center justify-center">
                 <svg viewBox="0 0 100 100" className="size-full -rotate-90">

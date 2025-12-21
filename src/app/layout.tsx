@@ -15,13 +15,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "GymTracker - The Surgical Workout Tracker",
-  description: "Stop guessing. Start growing. The surgical workout tracker for progressive overload. No ads. No social clutter. Just data.",
-  keywords: ["gym", "workout", "tracker", "fitness", "progressive overload", "weight lifting"],
-  authors: [{ name: "GymTracker" }],
+  title: "LiftNode - Elevate Your Strength. Precision Tracking, Redefined.",
+  description: "LiftNode is a high-tech workout assistant designed for those serious about pushing limits. A fusion of modern aesthetics and precision data for peak performance.",
+  keywords: ["gym", "workout", "tracker", "fitness", "progressive overload", "weight lifting", "precision tracking"],
+  authors: [{ name: "LiftNode" }],
   openGraph: {
-    title: "GymTracker - The Surgical Workout Tracker",
-    description: "Stop guessing. Start growing. The surgical workout tracker for progressive overload.",
+    title: "LiftNode - Precision Tracking, Redefined",
+    description: "The high-tech workout assistant for serious lifters. Modern aesthetics meet precision data.",
     type: "website",
   },
 };

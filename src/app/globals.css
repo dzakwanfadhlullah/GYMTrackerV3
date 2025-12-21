@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* 
- * GymTracker V3.2 - Global Styles
+ * LiftNode - Global Styles
  * CSS Variables and Animations
  */
 
@@ -24,11 +24,11 @@
   --border: #27272A;
   --input: #27272A;
   --ring: #B6F09C;
-  
+
   --font-sans: "Inter", sans-serif;
   --font-heading: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
-  
+
   --radius: 1.5rem;
 }
 
@@ -52,34 +52,108 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  
+
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);
-  
+
   --radius-lg: var(--radius);
-  
+
   /* Animation Configurations */
   --animate-scroll: scroll 30s linear infinite;
-  --animate-pulse-slow: pulse-glow 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse-glow 8s ease-in-out infinite;
   --animate-glow-pulse: glow-pulse 2s ease-in-out infinite;
+  --animate-float: float 20s ease-in-out infinite;
 }
 
 /* Animation Keyframes */
 @keyframes scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
 }
 
 @keyframes pulse-glow {
-  0%, 100% { opacity: 0.1; transform: translate(-50%, -50%) scale(1); }
-  50% { opacity: 0.2; transform: translate(-50%, -50%) scale(1.1); }
+
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.15;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(10px, -15px);
+  }
+
+  50% {
+    transform: translate(-5px, -25px);
+  }
+
+  75% {
+    transform: translate(-15px, -10px);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-badge {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(6deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
 }
 
 /* Green Glowing Pulse Animation for iOS Button */
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 15px -5px rgba(182, 240, 156, 0.6); }
-  50% { box-shadow: 0 0 30px 0px rgba(182, 240, 156, 0.9); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 15px -5px rgba(182, 240, 156, 0.6);
+  }
+
+  50% {
+    box-shadow: 0 0 30px 0px rgba(182, 240, 156, 0.9);
+  }
 }
 
 /* Custom Animation Classes */

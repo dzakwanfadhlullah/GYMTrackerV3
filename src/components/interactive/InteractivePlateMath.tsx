@@ -38,9 +38,8 @@ export default function InteractivePlateMath() {
 
     return (
         <div className="h-full bg-card rounded-3xl p-6 border border-white/5 flex flex-col relative overflow-hidden group hover:border-white/10 transition-colors">
-            <div className="flex justify-between items-start mb-4">
-                <h3 className="text-lg font-bold text-white">Plate Math</h3>
-                <div className="text-xs font-mono text-zinc-500">INTERACTIVE</div>
+            <div className="flex justify-end items-start mb-4">
+                <div className="text-[10px] font-mono text-zinc-600 bg-white/5 px-2 py-0.5 rounded uppercase tracking-wider">Precision Metric</div>
             </div>
 
             <div className="flex-1 flex flex-col items-center justify-center">
