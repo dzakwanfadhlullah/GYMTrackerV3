@@ -76,7 +76,7 @@ export default function Header() {
                             LIFTNODE
                         </span>
                         <span className="hidden sm:block text-[8px] font-bold text-primary tracking-[0.2em] mt-0.5 opacity-80 uppercase">
-                            v3.0 - STABLE
+                            Beta v1
                         </span>
                     </div>
                 </div>
@@ -102,10 +102,10 @@ export default function Header() {
 
                 {/* Right Actions */}
                 <div className="flex items-center gap-4">
-                    <button className="hidden sm:flex items-center gap-2 bg-white text-black font-black text-[10px] uppercase tracking-widest px-4 py-2 rounded-lg hover:bg-primary transition-all active:scale-95">
-                        <Icon icon="mdi:apple" className="size-4" />
-                        <span>Get App</span>
-                    </button>
+                    <a href="/liftnode-beta-v1.apk" download className="hidden sm:flex items-center gap-2 bg-white text-black font-black text-[10px] uppercase tracking-widest px-4 py-2 rounded-lg hover:bg-primary transition-all active:scale-95">
+                        <Icon icon="mdi:android" className="size-4" />
+                        <span>Get APK</span>
+                    </a>
 
                     {/* Mobile Menu Toggle */}
                     <button
@@ -138,10 +138,10 @@ export default function Header() {
                             );
                         })}
                         <div className="mt-2 h-px bg-white/5 w-full" />
-                        <button className="flex items-center justify-center gap-3 bg-white text-black font-black text-[11px] tracking-widest p-4 rounded-2xl mt-2">
-                            <Icon icon="mdi:apple" className="size-5" />
-                            <span>DOWNLOAD ON APP STORE</span>
-                        </button>
+                        <a href="/liftnode-beta-v1.apk" download className="flex items-center justify-center gap-3 bg-white text-black font-black text-[11px] tracking-widest p-4 rounded-2xl mt-2">
+                            <Icon icon="mdi:android" className="size-5" />
+                            <span>DOWNLOAD BETA APK</span>
+                        </a>
                     </div>
                 )}
             </div>

@@ -13,7 +13,7 @@ export default function Hero() {
     const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
     const [magneticPos, setMagneticPos] = useState({ x: 0, y: 0 });
     const heroRef = useRef<HTMLElement>(null);
-    const magneticBtnRef = useRef<HTMLButtonElement>(null);
+    const magneticBtnRef = useRef<HTMLAnchorElement>(null);
 
     const handleMouseMove = (e: React.MouseEvent) => {
         if (!heroRef.current) return;
@@ -48,8 +48,8 @@ export default function Hero() {
         setMagneticPos({ x: 0, y: 0 });
     };
 
-    const title = "Elevate Your Strength.";
-    const subtitle = "Precision Tracking, Redefined.";
+    const title = "Your Personal Gym Companion.";
+    const subtitle = "Track Smarter, Lift Stronger.";
 
     return (
         <section
@@ -57,7 +57,7 @@ export default function Hero() {
             ref={heroRef}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            className="pt-32 pb-16 px-6 max-w-7xl mx-auto flex flex-col lg:flex-row items-center lg:items-start gap-12 lg:gap-20 relative overflow-visible"
+            className="pt-24 pb-8 px-6 max-w-7xl mx-auto flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12 relative overflow-visible min-h-[calc(100vh-80px)]"
         >
             {/* Background Spatial Particles (Interactive) */}
             <div
@@ -72,8 +72,8 @@ export default function Hero() {
             </div>
 
             {/* Left Content */}
-            <div className="w-full lg:w-[40%] flex flex-col items-center lg:items-start text-center lg:text-left pt-8 z-10">
-                <div className="overflow-hidden mb-6">
+            <div className="w-full lg:w-[40%] flex flex-col items-center lg:items-start text-center lg:text-left pt-4 z-10">
+                <div className="overflow-hidden mb-4">
                     <h1 className="font-heading text-5xl sm:text-7xl font-bold leading-[1.1] tracking-tight text-white">
                         {title.split(" ").map((word, i) => (
                             <span key={i} className="inline-block mr-3 overflow-hidden pb-2">
@@ -102,27 +102,29 @@ export default function Hero() {
                 </div>
 
                 <ScrollAnimation type="fade" delay={800}>
-                    <p className="text-zinc-400 text-lg sm:text-xl leading-relaxed max-w-md mb-10">
-                        LiftNode is a high-tech workout assistant designed for those serious about pushing limits. A fusion of modern aesthetics and precision data for peak performance.
+                    <p className="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-md mb-6">
+                        A modern, privacy-first mobile app to track your workouts with precision. 100+ exercises, real-time analytics, and comprehensive history—all stored locally on your device.
                     </p>
                 </ScrollAnimation>
 
                 <ScrollAnimation type="slide-up" delay={1000}>
                     <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-                        <button
+                        <a
+                            href="/liftnode-beta-v1.apk"
+                            download
                             ref={magneticBtnRef}
                             style={{ transform: `translate(${magneticPos.x}px, ${magneticPos.y}px)` }}
                             className="flex items-center justify-center gap-3 bg-primary text-black font-black text-xs uppercase tracking-[0.2em] h-14 px-10 rounded-xl hover:bg-white transition-all duration-200 active:scale-95 shadow-[0_0_20px_rgba(182,240,156,0.3)] group relative overflow-hidden"
                         >
                             <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
                             <div className="relative flex items-center gap-2 group-hover:text-black">
-                                <Icon icon="mdi:apple" className="size-5" />
-                                <span>Get Access</span>
+                                <Icon icon="mdi:android" className="size-5" />
+                                <span>Download Beta v1</span>
                             </div>
-                        </button>
+                        </a>
                         <button className="flex items-center justify-center gap-3 bg-transparent border border-white/10 text-white font-bold text-xs uppercase tracking-widest h-14 px-10 rounded-xl hover:bg-zinc-900 transition-all active:scale-95 hover:border-white/20">
-                            <Icon icon="mdi:android" className="size-5 text-zinc-500" />
-                            <span>Android</span>
+                            <Icon icon="mdi:apple" className="size-5 text-zinc-500" />
+                            <span>iOS Coming Soon</span>
                         </button>
                     </div>
                 </ScrollAnimation>
@@ -142,7 +144,7 @@ export default function Hero() {
                                 </div>
                             ))}
                         </div>
-                        <p>Trusted by <span className="text-white">10,000+</span> Elite Lifters</p>
+                        <p>No account required. <span className="text-white">100% Free</span> Forever.</p>
                     </div>
                 </ScrollAnimation>
             </div>

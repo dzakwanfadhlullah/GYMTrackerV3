@@ -137,6 +137,60 @@ const ICONS: Record<string, React.FC<{ className?: string }>> = {
         <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
             <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM8 12.75C7.58579 12.75 7.25 12.4142 7.25 12C7.25 11.5858 7.58579 11.25 8 11.25H16C16.4142 11.25 16.75 11.5858 16.75 12C16.75 12.4142 16.4142 12.75 16 12.75H8Z" />
         </svg>
+    ),
+    "solar:book-2-bold": ({ className }) => (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+            <path d="M4 4.5C4 3.11929 5.11929 2 6.5 2H18C19.1046 2 20 2.89543 20 4V20C20 21.1046 19.1046 22 18 22H6.5C5.11929 22 4 20.8807 4 19.5V4.5ZM6.5 4C6.22386 4 6 4.22386 6 4.5V16.5C6.37924 16.1906 6.91421 16 7.5 16H18V4H6.5ZM18 18H7.5C6.67157 18 6 18.6716 6 19.5C6 20.3284 6.67157 21 7.5 21H18V18Z" />
+            <path d="M8 6H16V8H8V6ZM8 10H14V12H8V10Z" />
+        </svg>
+    ),
+    "solar:shield-check-bold": ({ className }) => (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+            <path fillRule="evenodd" clipRule="evenodd" d="M12 2L3 6V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V6L12 2ZM10.5 15.5L7.5 12.5L8.91 11.09L10.5 12.67L15.09 8.09L16.5 9.5L10.5 15.5Z" />
+        </svg>
+    ),
+    "solar:chart-2-bold": ({ className }) => (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+            <path d="M3 3V21H21V19H5V3H3ZM20 8L16.5 11.5L13.5 8.5L8 14V16L13.5 10.5L16.5 13.5L22 8H20ZM20 10V14H16V10H20Z" />
+        </svg>
+    ),
+    "solar:history-bold": ({ className }) => (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12.75 13C12.75 13.41 12.41 13.75 12 13.75H8C7.59 13.75 7.25 13.41 7.25 13C7.25 12.59 7.59 12.25 8 12.25H11.25V7C11.25 6.59 11.59 6.25 12 6.25C12.41 6.25 12.75 6.59 12.75 7V13Z" />
+        </svg>
+    ),
+    "solar:moon-bold": ({ className }) => (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+            <path d="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12C21 11.54 20.96 11.08 20.9 10.64C19.92 12.01 18.32 12.9 16.5 12.9C13.52 12.9 11.1 10.48 11.1 7.5C11.1 5.68 11.99 4.08 13.36 3.1C12.92 3.04 12.46 3 12 3Z" />
+        </svg>
+    ),
+    "solar:palette-bold": ({ className }) => (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+            <path d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C12.83 22 13.5 21.33 13.5 20.5C13.5 20.11 13.35 19.76 13.11 19.49C12.88 19.23 12.73 18.88 12.73 18.5C12.73 17.67 13.4 17 14.23 17H16C19.31 17 22 14.31 22 11C22 6.04 17.51 2 12 2ZM6.5 12C5.67 12 5 11.33 5 10.5C5 9.67 5.67 9 6.5 9C7.33 9 8 9.67 8 10.5C8 11.33 7.33 12 6.5 12ZM9.5 8C8.67 8 8 7.33 8 6.5C8 5.67 8.67 5 9.5 5C10.33 5 11 5.67 11 6.5C11 7.33 10.33 8 9.5 8ZM14.5 8C13.67 8 13 7.33 13 6.5C13 5.67 13.67 5 14.5 5C15.33 5 16 5.67 16 6.5C16 7.33 15.33 8 14.5 8ZM17.5 12C16.67 12 16 11.33 16 10.5C16 9.67 16.67 9 17.5 9C18.33 9 19 9.67 19 10.5C19 11.33 18.33 12 17.5 12Z" />
+        </svg>
+    ),
+    "solar:layers-bold": ({ className }) => (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+            <path d="M12 2L2 7L12 12L22 7L12 2ZM2 17L12 22L22 17L12 12L2 17ZM12 12L2 7V17L12 22L22 17V7L12 12Z" opacity="0.5" />
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" />
+            <path d="M2 12L12 17L22 12" fill="none" stroke="currentColor" strokeWidth="2" />
+            <path d="M2 17L12 22L22 17" fill="none" stroke="currentColor" strokeWidth="2" />
+        </svg>
+    ),
+    "solar:magic-stick-3-bold": ({ className }) => (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+            <path d="M7.5 5.6L5 7L6.4 4.5L5 2L7.5 3.4L10 2L8.6 4.5L10 7L7.5 5.6ZM19.5 15.4L22 14L20.6 16.5L22 19L19.5 17.6L17 19L18.4 16.5L17 14L19.5 15.4ZM22 2L20.6 4.5L22 7L19.5 5.6L17 7L18.4 4.5L17 2L19.5 3.4L22 2ZM14.37 7.29C13.98 6.9 13.35 6.9 12.96 7.29L1.29 18.96C0.9 19.35 0.9 19.98 1.29 20.37L3.63 22.71C4.02 23.1 4.65 23.1 5.04 22.71L16.71 11.04C17.1 10.65 17.1 10.02 16.71 9.63L14.37 7.29Z" />
+        </svg>
+    ),
+    "solar:globus-bold": ({ className }) => (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM11 19.93C7.05 19.44 4 16.08 4 12C4 11.38 4.08 10.79 4.21 10.21L9 15V16C9 17.1 9.9 18 11 18V19.93ZM17.9 17.39C17.64 16.58 16.9 16 16 16H15V13C15 12.45 14.55 12 14 12H8V10H10C10.55 10 11 9.55 11 9V7H13C14.1 7 15 6.1 15 5V4.59C17.93 5.78 20 8.65 20 12C20 14.08 19.2 15.97 17.9 17.39Z" />
+        </svg>
+    ),
+    "solar:bolt-circle-bold": ({ className }) => (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+            <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM11 17V13H8L13 7V11H16L11 17Z" />
+        </svg>
     )
 };
 

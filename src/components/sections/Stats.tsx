@@ -54,10 +54,10 @@ function CountUp({ end, duration = 2000, suffix = "", label }: CountUpProps) {
  */
 export default function Stats() {
     const stats = [
-        { end: 12000, suffix: "+", label: "Active Lifters" },
-        { end: 850000, suffix: "+", label: "Sets Logged" },
-        { end: 4.9, suffix: "/5", label: "App Store Rating", isFloat: true },
-        { end: 98, suffix: "%", label: "Consistency Rate" }
+        { end: 100, suffix: "+", label: "Built-in Exercises" },
+        { end: 20, suffix: "", label: "Muscle Categories" },
+        { end: 5, suffix: "", label: "Timer Presets" },
+        { end: 100, suffix: "%", label: "Offline Capability" }
     ];
 
     return (

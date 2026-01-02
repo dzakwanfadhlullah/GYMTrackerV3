@@ -48,8 +48,8 @@ export default function Footer() {
                         </div>
 
                         <p className="text-zinc-500 text-sm leading-relaxed max-w-sm">
-                            High-bandwidth workout telemetry for those who demand precision.
-                            Redefining human potential through data.
+                            Privacy-first workout tracking for fitness enthusiasts.
+                            100+ exercises, completely offline, no account required.
                         </p>
 
                         <div className="flex gap-4 pt-2">
@@ -96,13 +96,13 @@ export default function Footer() {
                 {/* Bottom Bar */}
                 <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
                     <p className="text-xs text-zinc-600 font-medium">
-                        © {currentYear} LiftNode Labs. All rights reserved.
+                        © {currentYear} LiftNode. Free forever.
                     </p>
 
                     <div className="flex items-center gap-2 px-3 py-1.5 bg-zinc-900/50 rounded-full border border-white/5">
                         <div className="size-1.5 bg-green-500 rounded-full animate-pulse" />
                         <span className="text-[10px] font-medium text-zinc-400 uppercase tracking-wider">
-                            Systems Nominal
+                            Beta v1 Ready
                         </span>
                     </div>
                 </div>
