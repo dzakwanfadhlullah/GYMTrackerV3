@@ -26,6 +26,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport = {
+  width: 1280,
+  initialScale: 1,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
